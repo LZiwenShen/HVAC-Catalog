@@ -1,56 +1,38 @@
-import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent } from "@/components/ui/card";
+import React, { useState } from "react";
+import data from "./data/carrier_catalog.json";
 
-const data = {
-  brand: "Carrier",
-  productLines: [
-    {
-      name: "Infinity Series",
-      models: [
-        {
-          name: "24VNA9",
-          voltage: "208/230V",
-          phase: "1 Phase",
-          seer: "19 SEER",
-        },
-        {
-          name: "25VNA4",
-          voltage: "208/230V",
-          phase: "1 Phase",
-          seer: "24 SEER",
-        },
-      ],
-    },
-    {
-      name: "Performance Series",
-      models: [
-        {
-          name: "24SPA6",
-          voltage: "208/230V",
-          phase: "1 Phase",
-          seer: "16 SEER",
-        },
-      ],
-    },
-  ],
-};
+interface Model {
+  name: string;
+  voltage: string;
+  phase: string;
+  seer: string;
+}
 
-export default function HVACCatalog() {
-  const [selectedLine, setSelectedLine] = useState(null);
-  const [searchTerm, setSearchTerm] = useState("");
+interface ProductLine {
+  name: string;
+  models: Model[];
+}
+
+const HVACCatalog: React.FC = () => {
+  const [selectedLine, setSelectedLine] = useState<ProductLine | null>(null);
+  const [searchTerm, setSearchTerm] = useState<string>("");
 
   const filteredLines = data.productLines.filter((line) =>
     line.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    line.models.some((m) => m.name.toLowerCase().includes(searchTerm.toLowerCase()))
+    line.models.some((model) =>
+      model.name.toLowerCase().includes(searchTerm.toLowerCase())
+    )
   );
 
   return (
     <div className="p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-4">HVAC Product Catalog - {data.brand}</h1>
-      <Input
-        placeholder="Search by model or product line..."
-        className="mb-4"
+      <h1 className="text-2xl font-bold mb-4">
+        HVAC Product Catalog - {data.brand}
+      </h1>
+      <input
+        type="text"
+        placeholder="Search by product line or model..."
+        className="mb-4 p-2 border rounded w-full"
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
@@ -58,42 +40,53 @@ export default function HVACCatalog() {
       {!selectedLine ? (
         <div className="grid gap-4">
           {filteredLines.map((line, index) => (
-            <Card key={index} onClick={() => setSelectedLine(line)} className="cursor-pointer hover:shadow-md">
-              <CardContent className="p-4">
-                <h2 className="text-lg font-semibold">{line.name}</h2>
-                <p>{line.models.length} models</p>
-              </CardContent>
-            </Card>
+            <div
+              key={index}
+              onClick={() => setSelectedLine(line)}
+              className="p-4 bg-white rounded-2xl shadow hover:shadow-md cursor-pointer"
+            >
+              <h2 className="text-lg font-semibold">{line.name}</h2>
+              <p>{line.models.length} models</p>
+            </div>
           ))}
         </div>
       ) : (
         <div>
           <button
-            className="text-sm text-blue-500 underline mb-4"
-            onClick={() => setSelectedLine(null)}
+            onClick={() => { setSelectedLine(null); setSearchTerm(""); }}
+            className="mb-4 text-blue-500 underline"
           >
             ← Back to Product Lines
           </button>
           <h2 className="text-xl font-bold mb-2">{selectedLine.name}</h2>
+          <input
+            type="text"
+            placeholder="Search models..."
+            className="mb-4 p-2 border rounded w-full"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
           <div className="grid gap-4">
             {selectedLine.models
               .filter((model) =>
-                model.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                selectedLine.name.toLowerCase().includes(searchTerm.toLowerCase())
+                model.name.toLowerCase().includes(searchTerm.toLowerCase())
               )
-              .map((model, i) => (
-                <Card key={i} className="">
-                  <CardContent className="p-4">
-                    <h3 className="font-medium text-lg">{model.name}</h3>
-                    <p>Voltage: {model.voltage}</p>
-                    <p>Phase: {model.phase}</p>
-                    <p>SEER: {model.seer}</p>
-                  </CardContent>
-                </Card>
+              .map((model, idx) => (
+                <div
+                  key={idx}
+                  className="p-4 bg-white rounded-2xl shadow"
+                >
+                  <h3 className="text-lg font-medium">{model.name}</h3>
+                  <p>Voltage: {model.voltage}</p>
+                  <p>Phase: {model.phase}</p>
+                  <p>SEER: {model.seer}</p>
+                </div>
               ))}
           </div>
         </div>
       )}
     </div>
   );
-}
+};
+
+export default HVACCatalog;
