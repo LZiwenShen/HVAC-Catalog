@@ -1,0 +1,44 @@
+{
+  "brand": "Carrier",
+  "productLines": [
+    {
+      "name": "Infinity® Series",
+      "models": [
+        {
+          "name": "24VNA9",
+          "voltage": "208/230V",
+          "phase": "1 Phase",
+          "seer": "19 SEER"
+        },
+        {
+          "name": "25VNA4",
+          "voltage": "208/230V",
+          "phase": "1 Phase",
+          "seer": "24 SEER"
+        }
+      ]
+    },
+    {
+      "name": "Performance™ Series",
+      "models": [
+        {
+          "name": "24SPA6",
+          "voltage": "208/230V",
+          "phase": "1 Phase",
+          "seer": "16 SEER"
+        }
+      ]
+    },
+    {
+      "name": "Comfort™ Series",
+      "models": [
+        {
+          "name": "24CB6",
+          "voltage": "208/230V",
+          "phase": "1 Phase",
+          "seer": "14 SEER"
+        }
+      ]
+    }
+  ]
+}
